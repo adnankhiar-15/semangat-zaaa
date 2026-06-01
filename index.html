@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semangat Ujian Ya Zaayaanggg ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff758c,#ff7eb3,#ff9a9e,#fad0c4);
+    background-size:400% 400%;
+    animation:bgMove 10s ease infinite;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    width:90%;
+    max-width:650px;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(15px);
+    border-radius:30px;
+    padding:40px;
+    text-align:center;
+    color:white;
+    box-shadow:0 0 30px rgba(255,255,255,.3);
+    z-index:2;
+}
+
+h1{
+    font-size:2.2rem;
+    margin-bottom:20px;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    50%{transform:scale(1.05);}
+}
+
+.typing{
+    min-height:180px;
+    line-height:1.8;
+    font-size:1.1rem;
+}
+
+button{
+    margin-top:20px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff4f81;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    animation:fly linear forwards;
+}
+
+@keyframes fly{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+.final{
+    font-size:1.8rem;
+    margin-top:20px;
+    animation:pulse 1s infinite;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>💖 Semangat Ujian Ya Zaayaanggg 💖</h1>
+
+    <div class="typing" id="typing"></div>
+
+    <button onclick="surprise()">Klik Kalau Kamu Hebat 😘</button>
+
+    <div class="final" id="final"></div>
+</div>
+
+<script>
+
+const text = `
+Semangat ujiaannya ya sayanggg 🥰
+
+Jangan takut sama soal-soalnya.
+Kamu lebih kuat dari rasa gugupmu ✨
+
+Tarik nafas...
+Berdoa...
+Lalu kerjakan satu per satu 🤍
+
+Aku percaya kamu pasti bisa dan bakal kasih hasil terbaik ❤️
+
+Good Luck Zaayaanggg 🌹
+`;
+
+let i = 0;
+function typeWriter(){
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter,40);
+    }
+}
+typeWriter();
+
+function createHeart(){
+    const heart=document.createElement("div");
+
+    heart.classList.add("heart");
+    heart.innerHTML=["❤️","💖","💕","💗","💓"][Math.floor(Math.random()*5)];
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20+Math.random()*30)+"px";
+    heart.style.animationDuration=(4+Math.random()*4)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+}
+
+setInterval(createHeart,250);
+
+function surprise(){
+
+    document.getElementById("final").innerHTML=
+    "🥹❤️ AKU BANGGA SAMA KAMU ❤️🥹";
+
+    for(let i=0;i<150;i++){
+
+        const conf=document.createElement("div");
+
+        conf.innerHTML=["🎉","✨","💖","🌹","🎊"][Math.floor(Math.random()*5)];
+
+        conf.style.position="absolute";
+        conf.style.left=Math.random()*100+"vw";
+        conf.style.top="-50px";
+        conf.style.fontSize=(15+Math.random()*25)+"px";
+
+        document.body.appendChild(conf);
+
+        let pos=0;
+
+        const fall=setInterval(()=>{
+            pos+=5;
+            conf.style.top=pos+"px";
+            conf.style.transform=`rotate(${pos}deg)`;
+
+            if(pos>window.innerHeight){
+                clearInterval(fall);
+                conf.remove();
+            }
+        },20);
+    }
+}
+</script>
+
+</body>
+</html>
